@@ -139,3 +139,21 @@ impl<R: ReadUntil> ReadUntil for &mut R { // 对于已经实现ReadUntil的R，�
         (**self).read_until(byte, buf) // 这里因为是为&mut R实现，所以传入参数前self是&mut R，在函数体内的self为&mut &mut R，所以*R = &mut R，**R = R
     }
 }
+
+impl<R: BitRead> BitRead for &mut R {
+    fn peek_bits(&mut self) -> std::io::Result<u32> {
+        (**self).peek_bits()
+    }
+
+    fn consume(&mut self, n: u32) {
+        (**self).consume(n)
+    }
+
+    fn byte_align(&mut self) {
+        (**self).byte_align()
+    }
+
+    fn has_data_left(&mut self) -> std::io::Result<bool> {
+        (**self).has_data_left()
+    }
+}
