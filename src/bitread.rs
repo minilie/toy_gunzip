@@ -97,10 +97,45 @@ impl<R: Read> BitRead for BitReader<R> {
                 .try_into()
                 .unwrap(),
         );
-        Ok(bits >> self.nbits) // 将得到的bit流消费掉
+        Ok(bits >> self.nbits) // 移位保证已经被消费的nbits不影响整体内容
     }
 
     fn has_data_left(&mut self) -> std::io::Result<bool> {
         Ok(!self.buffer().is_empty() || self.fill_buf()? != 0)
+    }
+}
+
+pub trait ReadUntil {
+    fn read_until(&mut self, byte: u8, buf: &mut Vec<u8>) -> std::io::Result<usize>;
+}
+
+impl<R: Read> ReadUntil for BitReader<R> {
+    fn read_until(&mut self, byte: u8, buf: &mut Vec<u8>) -> std::io::Result<usize> {
+        self.byte_align();
+        let mut n = 0;
+        loop {
+            match self.buffer().iter().position(|x| *x == byte) {
+                Some(pos) => {
+                    buf.extend_from_slice(&self.buffer()[..pos + 1]); // 将数组切片的内容追加到buf内
+                    n += pos + 1;
+                    self.begin += pos + 1;
+                    return Ok(n);
+                }
+                None => {
+                    buf.extend_from_slice(self.buffer());
+                    n += self.buffer().len();
+                    self.begin = self.cap;
+                    if self.fill_buf()? == 0 { // 填充字节数为0时返回，也就是说不断读取文件内容填充缓冲区，然后找到\0字符
+                        return Ok(n);
+                    }
+                }
+            }
+        }
+    }
+}
+
+impl<R: ReadUntil> ReadUntil for &mut R { // 对于已经实现ReadUntil的R，为它的可变引用：& mut R实现ReadUntil
+    fn read_until(&mut self, byte: u8, buf: &mut Vec<u8>) -> std::io::Result<usize> {
+        (**self).read_until(byte, buf) // 这里因为是为&mut R实现，所以传入参数前self是&mut R，在函数体内的self为&mut &mut R，所以*R = &mut R，**R = R
     }
 }
