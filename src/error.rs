@@ -8,6 +8,8 @@ pub enum Error {
     InvalidGzHeader,
     InvalidBlockType,
     BlockType0LenMismatch,
+    InvalidCodeLengths,
+    HuffmanDecoderCodeNotFound,
 }
 
 impl From<std::io::Error> for Error {
