@@ -17,7 +17,7 @@ pub struct Header {
     pub name: Option<Vec<u8>>,
     pub comment: Option<Vec<u8>>,
     pub crc16: Option<u16>,
-    pub size: usize,
+    pub size: usize, // header size
 }
 
 impl Header {

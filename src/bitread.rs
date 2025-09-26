@@ -2,12 +2,19 @@ use std::io::Read;
 use std::mem::size_of;
 
 pub trait BitRead: Read { // 想要实现BitRead trait的必须先实现Read trait
+    /// peak at least 24-bits without consuming
+    /// returns error if less than 24-bits are remaining
+    /// the caller is expected to apply the mask
     fn peek_bits(&mut self) -> std::io::Result<u32>;
 
+    /// consume n-bits
     fn consume(&mut self, n: u32);
 
+    /// consume 0 to 7 bits to byte-align
     fn byte_align(&mut self);
 
+    /// read up to 24-bits and consume
+    /// return error if less than n-bits are remaining
     fn read_bits(&mut self, n: u32) -> std::io::Result<u32> {
         debug_assert!(n <= 24);
         let bits = self.peek_bits()?; // ?表示如果有结果就解包(unwrap)出来，如果是Err就报错
@@ -15,6 +22,8 @@ pub trait BitRead: Read { // 想要实现BitRead trait的必须先实现Read tra
         Ok(bits & ((1 << n) - 1)) // TODO
     }
 
+    /// indicate whether there is more data, even a single bit left
+    /// it may refill the buffer
     fn has_data_left(&mut self) -> std::io::Result<bool>;
 
 }
@@ -44,10 +53,13 @@ impl<R: Read> BitReader<R> {
         &self.buf[self.begin..self.cap]
     }
 
+    /// # bits remaining within the buffer
     fn bit_len(&self) -> usize {
         self.buffer().len() * 8 - self.nbits as usize
     }
 
+    /// refill buffer
+    /// returns # additional bytes added to buffer
     fn fill_buf(&mut self) -> std::io::Result<usize> {
         self.buf.copy_within(self.begin..self.cap, 0); // 将begin到cap的内容拷贝到索引0开始的位置
         self.cap -= self.begin; // 正确移动cap指针
@@ -116,7 +128,7 @@ impl<R: Read> ReadUntil for BitReader<R> {
         loop {
             match self.buffer().iter().position(|x| *x == byte) {
                 Some(pos) => {
-                    buf.extend_from_slice(&self.buffer()[..pos + 1]); // 将数组切片的内容追加到buf内
+                    buf.extend_from_slice(&self.buffer()[..pos + 1]); // 将缓冲区的内容追加到传入的数组切片：buf内
                     n += pos + 1;
                     self.begin += pos + 1;
                     return Ok(n);

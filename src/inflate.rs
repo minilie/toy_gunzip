@@ -17,7 +17,7 @@ impl<R: BitRead, W: Write> Inflate<R, W> {
         loop {
             let header = self.reader.read_bits(3)?;
             let is_final = header & 1 == 1;
-            match header & 0b110 {
+            match header & 0b110 { // 这里是小端序，最右边的才是文件中最开始的位
                 0b000 => self.inflate_block0()?,
                 0b010 => self.inflate_block1()?,
                 0b100 => self.inflate_block2()?,
