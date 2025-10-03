@@ -2,15 +2,17 @@ use crate::bitread::BitRead;
 use crate::error::Result;
 use std::io::Write;
 use crate::error::Error;
+use crate::sliding_window::SlidingWindow;
 
 pub struct Inflate<R: BitRead, W: Write> {
     reader: R,
     writer: W,
+    window: SlidingWindow,
 }
 
 impl<R: BitRead, W: Write> Inflate<R, W> {
     pub fn new(reader: R, writer: W) -> Self {
-        Self { reader, writer }
+        Self { reader, writer, window: SlidingWindow::new() }
     }
 
     pub fn run(mut self) -> Result<()> { // 没有使用引用，保证解压缩run方法被调用之后该实例不存在
@@ -37,9 +39,10 @@ impl<R: BitRead, W: Write> Inflate<R, W> {
         if len ^ nlen != 0xFFFF {
             Err(Error::BlockType0LenMismatch)
         } else {
-            let mut buf = vec![0; len as usize];
-            self.reader.read_exact(&mut buf)?;
+            let mut buf = &mut self.window.write_buffer()[..len as usize];
+            self.reader.read_exact(buf)?;
             self.writer.write_all(&buf)?;
+            self.window.slide(len as usize);
             Ok(())
         }
     }

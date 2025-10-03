@@ -8,6 +8,8 @@ pub mod inflate;
 
 pub mod codebook;
 pub mod huffman_decoder;
+pub mod lz77;
+pub mod sliding_window;
 
 use inflate::Inflate;
 
