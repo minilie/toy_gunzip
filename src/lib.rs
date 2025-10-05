@@ -25,7 +25,7 @@ use std::io::{Read, Write};
 
 use checksum_write::{ChecksumWrite, Crc32Writer};
 
-pub fn gunzip(read: impl Read, mut write: impl Write) -> Result<()> {
+pub fn gunzip(read: impl Read, write: impl Write) -> Result<()> {
     let mut reader = BitReader::new(read);
     let mut writer = Crc32Writer::new(write);
     let mut member_idx = 0;

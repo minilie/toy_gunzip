@@ -18,7 +18,7 @@ pub trait BitRead: Read { // 想要实现BitRead trait的必须先实现Read tra
     fn read_bits(&mut self, n: u32) -> std::io::Result<u32> {
         debug_assert!(n <= 24);
         let bits = self.peek_bits()?; // ?表示如果有结果就解包(unwrap)出来，如果是Err就报错
-        self.consume(bits);
+        self.consume(n);
         Ok(bits & ((1 << n) - 1)) // TODO
     }
 
