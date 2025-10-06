@@ -15,6 +15,7 @@ pub trait BitRead: Read { // 想要实现BitRead trait的必须先实现Read tra
 
     /// read up to 24-bits and consume
     /// return error if less than n-bits are remaining
+    #[inline(always)]
     fn read_bits(&mut self, n: u32) -> std::io::Result<u32> {
         debug_assert!(n <= 24);
         let bits = self.peek_bits()?; // ?表示如果有结果就解包(unwrap)出来，如果是Err就报错
@@ -91,6 +92,7 @@ impl<R: Read> BitRead for BitReader<R> {
         }
     }
 
+    #[inline(always)]
     fn consume(&mut self, n: u32) {
         debug_assert!(self.bit_len() >= n as usize); // n其实代表的是几位bit
         self.nbits += n; // 消费了多少bits
@@ -98,6 +100,7 @@ impl<R: Read> BitRead for BitReader<R> {
         self.nbits %= 8; // 既然移动了begin，那就需要更新nbits
     }
 
+    #[inline(always)]
     fn peek_bits(&mut self) -> std::io::Result<u32> {
         while self.buffer().len() < size_of::<u32>() { // peek需要4个字节
             if self.fill_buf()? == 0 { // 进行读入
@@ -153,10 +156,12 @@ impl<R: ReadUntil> ReadUntil for &mut R { // 对于已经实现ReadUntil的R，�
 }
 
 impl<R: BitRead> BitRead for &mut R {
+    #[inline(always)]
     fn peek_bits(&mut self) -> std::io::Result<u32> {
         (**self).peek_bits()
     }
 
+    #[inline(always)]
     fn consume(&mut self, n: u32) {
         (**self).consume(n)
     }
