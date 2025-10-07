@@ -21,6 +21,14 @@ pub struct HuffmanDecoder {
 }
 
 impl HuffmanDecoder {
+    pub fn uninitialized()->Self {
+        Self {
+            lookup: Vec::new(),
+            primary_mask: 0,
+            secondary_mask: 0,
+        }
+    }
+
     pub fn new(codebook: CodeBook) -> Self {
         let mut lookup = Vec::new();
         let max_nbits = codebook.max_length();
