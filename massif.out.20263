@@ -1,0 +1,949 @@
+desc: (none)
+cmd: target/release/gunzip
+time_unit: i
+#-----------
+snapshot=0
+#-----------
+time=0
+mem_heap_B=0
+mem_heap_extra_B=0
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=1
+#-----------
+time=410990181
+mem_heap_B=1194045
+mem_heap_extra_B=155
+mem_stacks_B=0
+heap_tree=detailed
+n5: 1194045 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 1044956 0x1355AC: _ZN5alloc7raw_vec11finish_grow17hfdc45f8d7b3c5eceE.llvm.13068000986276500 (alloc.rs:135)
+  n1: 1044956 0x1358D9: alloc::raw_vec::RawVecInner<A>::reserve::do_reserve_and_handle (mod.rs:703)
+   n1: 1044956 0x133779: UnknownInlinedFun (mod.rs:564)
+    n1: 1044956 0x133779: UnknownInlinedFun (mod.rs:327)
+     n1: 1044956 0x133779: UnknownInlinedFun (mod.rs:1338)
+      n1: 1044956 0x133779: UnknownInlinedFun (mod.rs:2798)
+       n1: 1044956 0x133779: UnknownInlinedFun (spec_extend.rs:55)
+        n1: 1044956 0x133779: extend_from_slice<u8, alloc::alloc::Global> (mod.rs:3325)
+         n1: 1044956 0x133779: gunzip::producer::Producer<R>::inflate (producer.rs:122)
+          n1: 1044956 0x13341C: inflate_block2<std::io::stdio::Stdin> (producer.rs:101)
+           n1: 1044956 0x13341C: gunzip::producer::Producer<R>::next_helper (producer.rs:66)
+            n1: 1044956 0x133A6D: <gunzip::producer::Producer<R> as core::iter::traits::iterator::Iterator>::next (producer.rs:29)
+             n1: 1044956 0x135F47: <gunzip::Decompressor as std::io::Read>::read (iter.rs:21)
+              n1: 1044956 0x1314C6: std::io::copy::stack_buffer_copy (mod.rs:1058)
+               n1: 1044956 0x1359E4: gunzip::main (copy.rs:203)
+                n1: 1044956 0x12ECE2: std::sys::backtrace::__rust_begin_short_backtrace (function.rs:250)
+                 n1: 1044956 0x1346DB: _ZN3std2rt10lang_start28_$u7b$$u7b$closure$u7d$$u7d$17h3532a060a01e7cbeE.llvm.246228111238802554 (rt.rs:206)
+                  n1: 1044956 0x144B6F: std::rt::lang_start_internal (function.rs:287)
+                   n0: 1044956 0x135D3B: main (in /home/minilie/toy_gunzip/gunzip/target/release/gunzip)
+ n1: 98304 0x136669: alloc_zeroed (alloc.rs:178)
+  n1: 98304 0x136669: alloc_impl (alloc.rs:190)
+   n1: 98304 0x136669: allocate_zeroed (alloc.rs:257)
+    n1: 98304 0x136669: try_allocate_in<alloc::alloc::Global> (mod.rs:470)
+     n1: 98304 0x136669: with_capacity_zeroed_in<alloc::alloc::Global> (mod.rs:443)
+      n1: 98304 0x136669: with_capacity_zeroed_in<u8, alloc::alloc::Global> (mod.rs:208)
+       n1: 98304 0x136669: from_elem<alloc::alloc::Global> (spec_from_elem.rs:51)
+        n1: 98304 0x136669: from_elem<u8> (mod.rs:3475)
+         n1: 98304 0x136669: gunzip::sliding_window::SlidingWindow::new (sliding_window.rs:13)
+          n1: 98304 0x1304C2: UnknownInlinedFun (producer.rs:39)
+           n1: 98304 0x1304C2: gunzip::Decompressor::new (lib.rs:64)
+            n1: 98304 0x1359D5: gunzip::main (gunzip.rs:29)
+             n1: 98304 0x12ECE2: std::sys::backtrace::__rust_begin_short_backtrace (function.rs:250)
+              n1: 98304 0x1346DB: _ZN3std2rt10lang_start28_$u7b$$u7b$closure$u7d$$u7d$17h3532a060a01e7cbeE.llvm.246228111238802554 (rt.rs:206)
+               n1: 98304 0x144B6F: std::rt::lang_start_internal (function.rs:287)
+                n0: 98304 0x135D3B: main (in /home/minilie/toy_gunzip/gunzip/target/release/gunzip)
+ n1: 24576 0x13644A: alloc::raw_vec::finish_grow (alloc.rs:135)
+  n1: 24576 0x1365EA: alloc::raw_vec::RawVecInner<A>::reserve::do_reserve_and_handle (mod.rs:703)
+   n1: 24576 0x136A2E: reserve<alloc::alloc::Global> (mod.rs:564)
+    n1: 24576 0x136A2E: reserve<(u32, u32), alloc::alloc::Global> (mod.rs:327)
+     n1: 24576 0x136A2E: reserve<(u32, u32), alloc::alloc::Global> (mod.rs:1338)
+      n1: 24576 0x136A2E: extend_with<(u32, u32), alloc::alloc::Global> (mod.rs:3416)
+       n1: 24576 0x136A2E: resize<(u32, u32), alloc::alloc::Global> (mod.rs:3298)
+        n2: 24576 0x136A2E: gunzip::huffman_decoder::HuffmanDecoder::new (huffman_decoder.rs:69)
+         n1: 16384 0x1332E5: read_dynamic_codebooks<std::io::stdio::Stdin> (producer.rs:186)
+          n1: 16384 0x1332E5: inflate_block2<std::io::stdio::Stdin> (producer.rs:100)
+           n1: 16384 0x1332E5: gunzip::producer::Producer<R>::next_helper (producer.rs:66)
+            n2: 16384 0x133A6D: <gunzip::producer::Producer<R> as core::iter::traits::iterator::Iterator>::next (producer.rs:29)
+             n1: 16384 0x135F47: <gunzip::Decompressor as std::io::Read>::read (iter.rs:21)
+              n1: 16384 0x1314C6: std::io::copy::stack_buffer_copy (mod.rs:1058)
+               n1: 16384 0x1359E4: gunzip::main (copy.rs:203)
+                n1: 16384 0x12ECE2: std::sys::backtrace::__rust_begin_short_backtrace (function.rs:250)
+                 n1: 16384 0x1346DB: _ZN3std2rt10lang_start28_$u7b$$u7b$closure$u7d$$u7d$17h3532a060a01e7cbeE.llvm.246228111238802554 (rt.rs:206)
+                  n1: 16384 0x144B6F: std::rt::lang_start_internal (function.rs:287)
+                   n0: 16384 0x135D3B: main (in /home/minilie/toy_gunzip/gunzip/target/release/gunzip)
+             n0: 0 in 1 place, below massif's threshold (1.00%)
+         n0: 8192 in 1 place, below massif's threshold (1.00%)
+ n1: 16384 0x1304A8: UnknownInlinedFun (alloc.rs:178)
+  n1: 16384 0x1304A8: UnknownInlinedFun (alloc.rs:190)
+   n1: 16384 0x1304A8: UnknownInlinedFun (alloc.rs:257)
+    n1: 16384 0x1304A8: UnknownInlinedFun (mod.rs:470)
+     n1: 16384 0x1304A8: UnknownInlinedFun (mod.rs:443)
+      n1: 16384 0x1304A8: UnknownInlinedFun (mod.rs:208)
+       n1: 16384 0x1304A8: UnknownInlinedFun (spec_from_elem.rs:51)
+        n1: 16384 0x1304A8: UnknownInlinedFun (mod.rs:3475)
+         n1: 16384 0x1304A8: UnknownInlinedFun (bitread.rs:47)
+          n1: 16384 0x1304A8: UnknownInlinedFun (producer.rs:36)
+           n1: 16384 0x1304A8: gunzip::Decompressor::new (lib.rs:64)
+            n1: 16384 0x1359D5: gunzip::main (gunzip.rs:29)
+             n1: 16384 0x12ECE2: std::sys::backtrace::__rust_begin_short_backtrace (function.rs:250)
+              n1: 16384 0x1346DB: _ZN3std2rt10lang_start28_$u7b$$u7b$closure$u7d$$u7d$17h3532a060a01e7cbeE.llvm.246228111238802554 (rt.rs:206)
+               n1: 16384 0x144B6F: std::rt::lang_start_internal (function.rs:287)
+                n0: 16384 0x135D3B: main (in /home/minilie/toy_gunzip/gunzip/target/release/gunzip)
+ n0: 9825 in 18 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=2
+#-----------
+time=912640028
+mem_heap_B=475497
+mem_heap_extra_B=175
+mem_stacks_B=0
+heap_tree=detailed
+n7: 475497 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 261126 0x1355AC: _ZN5alloc7raw_vec11finish_grow17hfdc45f8d7b3c5eceE.llvm.13068000986276500 (alloc.rs:135)
+  n1: 261126 0x1358D9: alloc::raw_vec::RawVecInner<A>::reserve::do_reserve_and_handle (mod.rs:703)
+   n1: 261126 0x133779: UnknownInlinedFun (mod.rs:564)
+    n1: 261126 0x133779: UnknownInlinedFun (mod.rs:327)
+     n1: 261126 0x133779: UnknownInlinedFun (mod.rs:1338)
+      n1: 261126 0x133779: UnknownInlinedFun (mod.rs:2798)
+       n1: 261126 0x133779: UnknownInlinedFun (spec_extend.rs:55)
+        n1: 261126 0x133779: extend_from_slice<u8, alloc::alloc::Global> (mod.rs:3325)
+         n1: 261126 0x133779: gunzip::producer::Producer<R>::inflate (producer.rs:122)
+          n1: 261126 0x13341C: inflate_block2<std::io::stdio::Stdin> (producer.rs:101)
+           n1: 261126 0x13341C: gunzip::producer::Producer<R>::next_helper (producer.rs:66)
+            n1: 261126 0x133A6D: <gunzip::producer::Producer<R> as core::iter::traits::iterator::Iterator>::next (producer.rs:29)
+             n1: 261126 0x135F47: <gunzip::Decompressor as std::io::Read>::read (iter.rs:21)
+              n1: 261126 0x1314C6: std::io::copy::stack_buffer_copy (mod.rs:1058)
+               n1: 261126 0x1359E4: gunzip::main (copy.rs:203)
+                n1: 261126 0x12ECE2: std::sys::backtrace::__rust_begin_short_backtrace (function.rs:250)
+                 n1: 261126 0x1346DB: _ZN3std2rt10lang_start28_$u7b$$u7b$closure$u7d$$u7d$17h3532a060a01e7cbeE.llvm.246228111238802554 (rt.rs:206)
+                  n1: 261126 0x144B6F: std::rt::lang_start_internal (function.rs:287)
+                   n0: 261126 0x135D3B: main (in /home/minilie/toy_gunzip/gunzip/target/release/gunzip)
+ n1: 98304 0x136669: alloc_zeroed (alloc.rs:178)
+  n1: 98304 0x136669: alloc_impl (alloc.rs:190)
+   n1: 98304 0x136669: allocate_zeroed (alloc.rs:257)
+    n1: 98304 0x136669: try_allocate_in<alloc::alloc::Global> (mod.rs:470)
+     n1: 98304 0x136669: with_capacity_zeroed_in<alloc::alloc::Global> (mod.rs:443)
+      n1: 98304 0x136669: with_capacity_zeroed_in<u8, alloc::alloc::Global> (mod.rs:208)
+       n1: 98304 0x136669: from_elem<alloc::alloc::Global> (spec_from_elem.rs:51)
+        n1: 98304 0x136669: from_elem<u8> (mod.rs:3475)
+         n1: 98304 0x136669: gunzip::sliding_window::SlidingWindow::new (sliding_window.rs:13)
+          n1: 98304 0x1304C2: UnknownInlinedFun (producer.rs:39)
+           n1: 98304 0x1304C2: gunzip::Decompressor::new (lib.rs:64)
+            n1: 98304 0x1359D5: gunzip::main (gunzip.rs:29)
+             n1: 98304 0x12ECE2: std::sys::backtrace::__rust_begin_short_backtrace (function.rs:250)
+              n1: 98304 0x1346DB: _ZN3std2rt10lang_start28_$u7b$$u7b$closure$u7d$$u7d$17h3532a060a01e7cbeE.llvm.246228111238802554 (rt.rs:206)
+               n1: 98304 0x144B6F: std::rt::lang_start_internal (function.rs:287)
+                n0: 98304 0x135D3B: main (in /home/minilie/toy_gunzip/gunzip/target/release/gunzip)
+ n1: 65282 0x1355C5: _ZN5alloc7raw_vec11finish_grow17hfdc45f8d7b3c5eceE.llvm.13068000986276500 (mod.rs:0)
+  n2: 65282 0x1358D9: alloc::raw_vec::RawVecInner<A>::reserve::do_reserve_and_handle (mod.rs:703)
+   n1: 65282 0x133779: UnknownInlinedFun (mod.rs:564)
+    n1: 65282 0x133779: UnknownInlinedFun (mod.rs:327)
+     n1: 65282 0x133779: UnknownInlinedFun (mod.rs:1338)
+      n1: 65282 0x133779: UnknownInlinedFun (mod.rs:2798)
+       n1: 65282 0x133779: UnknownInlinedFun (spec_extend.rs:55)
+        n1: 65282 0x133779: extend_from_slice<u8, alloc::alloc::Global> (mod.rs:3325)
+         n1: 65282 0x133779: gunzip::producer::Producer<R>::inflate (producer.rs:122)
+          n1: 65282 0x13341C: inflate_block2<std::io::stdio::Stdin> (producer.rs:101)
+           n1: 65282 0x13341C: gunzip::producer::Producer<R>::next_helper (producer.rs:66)
+            n2: 65282 0x133A6D: <gunzip::producer::Producer<R> as core::iter::traits::iterator::Iterator>::next (producer.rs:29)
+             n1: 65282 0x135F47: <gunzip::Decompressor as std::io::Read>::read (iter.rs:21)
+              n1: 65282 0x1314C6: std::io::copy::stack_buffer_copy (mod.rs:1058)
+               n1: 65282 0x1359E4: gunzip::main (copy.rs:203)
+                n1: 65282 0x12ECE2: std::sys::backtrace::__rust_begin_short_backtrace (function.rs:250)
+                 n1: 65282 0x1346DB: _ZN3std2rt10lang_start28_$u7b$$u7b$closure$u7d$$u7d$17h3532a060a01e7cbeE.llvm.246228111238802554 (rt.rs:206)
+                  n1: 65282 0x144B6F: std::rt::lang_start_internal (function.rs:287)
+                   n0: 65282 0x135D3B: main (in /home/minilie/toy_gunzip/gunzip/target/release/gunzip)
+             n0: 0 in 1 place, below massif's threshold (1.00%)
+   n0: 0 in 1 place, below massif's threshold (1.00%)
+ n1: 24576 0x13644A: alloc::raw_vec::finish_grow (alloc.rs:135)
+  n1: 24576 0x1365EA: alloc::raw_vec::RawVecInner<A>::reserve::do_reserve_and_handle (mod.rs:703)
+   n1: 24576 0x136A2E: reserve<alloc::alloc::Global> (mod.rs:564)
+    n1: 24576 0x136A2E: reserve<(u32, u32), alloc::alloc::Global> (mod.rs:327)
+     n1: 24576 0x136A2E: reserve<(u32, u32), alloc::alloc::Global> (mod.rs:1338)
+      n1: 24576 0x136A2E: extend_with<(u32, u32), alloc::alloc::Global> (mod.rs:3416)
+       n1: 24576 0x136A2E: resize<(u32, u32), alloc::alloc::Global> (mod.rs:3298)
+        n2: 24576 0x136A2E: gunzip::huffman_decoder::HuffmanDecoder::new (huffman_decoder.rs:69)
+         n1: 16384 0x1332E5: read_dynamic_codebooks<std::io::stdio::Stdin> (producer.rs:186)
+          n1: 16384 0x1332E5: inflate_block2<std::io::stdio::Stdin> (producer.rs:100)
+           n1: 16384 0x1332E5: gunzip::producer::Producer<R>::next_helper (producer.rs:66)
+            n2: 16384 0x133A6D: <gunzip::producer::Producer<R> as core::iter::traits::iterator::Iterator>::next (producer.rs:29)
+             n1: 16384 0x135F47: <gunzip::Decompressor as std::io::Read>::read (iter.rs:21)
+              n1: 16384 0x1314C6: std::io::copy::stack_buffer_copy (mod.rs:1058)
+               n1: 16384 0x1359E4: gunzip::main (copy.rs:203)
+                n1: 16384 0x12ECE2: std::sys::backtrace::__rust_begin_short_backtrace (function.rs:250)
+                 n1: 16384 0x1346DB: _ZN3std2rt10lang_start28_$u7b$$u7b$closure$u7d$$u7d$17h3532a060a01e7cbeE.llvm.246228111238802554 (rt.rs:206)
+                  n1: 16384 0x144B6F: std::rt::lang_start_internal (function.rs:287)
+                   n0: 16384 0x135D3B: main (in /home/minilie/toy_gunzip/gunzip/target/release/gunzip)
+             n0: 0 in 1 place, below massif's threshold (1.00%)
+         n1: 8192 0x133314: read_dynamic_codebooks<std::io::stdio::Stdin> (producer.rs:187)
+          n1: 8192 0x133314: inflate_block2<std::io::stdio::Stdin> (producer.rs:100)
+           n1: 8192 0x133314: gunzip::producer::Producer<R>::next_helper (producer.rs:66)
+            n2: 8192 0x133A6D: <gunzip::producer::Producer<R> as core::iter::traits::iterator::Iterator>::next (producer.rs:29)
+             n1: 8192 0x135F47: <gunzip::Decompressor as std::io::Read>::read (iter.rs:21)
+              n1: 8192 0x1314C6: std::io::copy::stack_buffer_copy (mod.rs:1058)
+               n1: 8192 0x1359E4: gunzip::main (copy.rs:203)
+                n1: 8192 0x12ECE2: std::sys::backtrace::__rust_begin_short_backtrace (function.rs:250)
+                 n1: 8192 0x1346DB: _ZN3std2rt10lang_start28_$u7b$$u7b$closure$u7d$$u7d$17h3532a060a01e7cbeE.llvm.246228111238802554 (rt.rs:206)
+                  n1: 8192 0x144B6F: std::rt::lang_start_internal (function.rs:287)
+                   n0: 8192 0x135D3B: main (in /home/minilie/toy_gunzip/gunzip/target/release/gunzip)
+             n0: 0 in 1 place, below massif's threshold (1.00%)
+ n1: 16384 0x1304A8: UnknownInlinedFun (alloc.rs:178)
+  n1: 16384 0x1304A8: UnknownInlinedFun (alloc.rs:190)
+   n1: 16384 0x1304A8: UnknownInlinedFun (alloc.rs:257)
+    n1: 16384 0x1304A8: UnknownInlinedFun (mod.rs:470)
+     n1: 16384 0x1304A8: UnknownInlinedFun (mod.rs:443)
+      n1: 16384 0x1304A8: UnknownInlinedFun (mod.rs:208)
+       n1: 16384 0x1304A8: UnknownInlinedFun (spec_from_elem.rs:51)
+        n1: 16384 0x1304A8: UnknownInlinedFun (mod.rs:3475)
+         n1: 16384 0x1304A8: UnknownInlinedFun (bitread.rs:47)
+          n1: 16384 0x1304A8: UnknownInlinedFun (producer.rs:36)
+           n1: 16384 0x1304A8: gunzip::Decompressor::new (lib.rs:64)
+            n1: 16384 0x1359D5: gunzip::main (gunzip.rs:29)
+             n1: 16384 0x12ECE2: std::sys::backtrace::__rust_begin_short_backtrace (function.rs:250)
+              n1: 16384 0x1346DB: _ZN3std2rt10lang_start28_$u7b$$u7b$closure$u7d$$u7d$17h3532a060a01e7cbeE.llvm.246228111238802554 (rt.rs:206)
+               n1: 16384 0x144B6F: std::rt::lang_start_internal (function.rs:287)
+                n0: 16384 0x135D3B: main (in /home/minilie/toy_gunzip/gunzip/target/release/gunzip)
+ n1: 8192 0x14A5FD: std::sync::poison::once::Once::call_once_force::{{closure}} (alloc.rs:95)
+  n1: 8192 0x1485B6: std::sys::sync::once::futex::Once::call (futex.rs:178)
+   n1: 8192 0x14A96C: std::sync::once_lock::OnceLock<T>::initialize (once.rs:215)
+    n1: 8192 0x14412A: std::io::stdio::stdin (once_lock.rs:403)
+     n1: 8192 0x1359B2: gunzip::main (gunzip.rs:26)
+      n1: 8192 0x12ECE2: std::sys::backtrace::__rust_begin_short_backtrace (function.rs:250)
+       n1: 8192 0x1346DB: _ZN3std2rt10lang_start28_$u7b$$u7b$closure$u7d$$u7d$17h3532a060a01e7cbeE.llvm.246228111238802554 (rt.rs:206)
+        n1: 8192 0x144B6F: std::rt::lang_start_internal (function.rs:287)
+         n0: 8192 0x135D3B: main (in /home/minilie/toy_gunzip/gunzip/target/release/gunzip)
+ n0: 1633 in 16 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=3
+#-----------
+time=1449766916
+mem_heap_B=794010
+mem_heap_extra_B=158
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=4
+#-----------
+time=1903939924
+mem_heap_B=657721
+mem_heap_extra_B=167
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=5
+#-----------
+time=2312119776
+mem_heap_B=541157
+mem_heap_extra_B=163
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=6
+#-----------
+time=2873842827
+mem_heap_B=671517
+mem_heap_extra_B=171
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=7
+#-----------
+time=3314253141
+mem_heap_B=646809
+mem_heap_extra_B=135
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=8
+#-----------
+time=3757088587
+mem_heap_B=1177385
+mem_heap_extra_B=151
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=9
+#-----------
+time=4065804272
+mem_heap_B=532977
+mem_heap_extra_B=167
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=10
+#-----------
+time=4593231059
+mem_heap_B=793891
+mem_heap_extra_B=165
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=11
+#-----------
+time=4949484414
+mem_heap_B=1193657
+mem_heap_extra_B=159
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=12
+#-----------
+time=5435227540
+mem_heap_B=1177233
+mem_heap_extra_B=159
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=13
+#-----------
+time=5803404767
+mem_heap_B=2230113
+mem_heap_extra_B=151
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=14
+#-----------
+time=6444477969
+mem_heap_B=4320625
+mem_heap_extra_B=151
+mem_stacks_B=0
+heap_tree=peak
+n3: 4320625 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 4179728 0x1355AC: _ZN5alloc7raw_vec11finish_grow17hfdc45f8d7b3c5eceE.llvm.13068000986276500 (alloc.rs:135)
+  n1: 4179728 0x1358D9: alloc::raw_vec::RawVecInner<A>::reserve::do_reserve_and_handle (mod.rs:703)
+   n1: 4179728 0x133779: UnknownInlinedFun (mod.rs:564)
+    n1: 4179728 0x133779: UnknownInlinedFun (mod.rs:327)
+     n1: 4179728 0x133779: UnknownInlinedFun (mod.rs:1338)
+      n1: 4179728 0x133779: UnknownInlinedFun (mod.rs:2798)
+       n1: 4179728 0x133779: UnknownInlinedFun (spec_extend.rs:55)
+        n1: 4179728 0x133779: extend_from_slice<u8, alloc::alloc::Global> (mod.rs:3325)
+         n1: 4179728 0x133779: gunzip::producer::Producer<R>::inflate (producer.rs:122)
+          n1: 4179728 0x13341C: inflate_block2<std::io::stdio::Stdin> (producer.rs:101)
+           n1: 4179728 0x13341C: gunzip::producer::Producer<R>::next_helper (producer.rs:66)
+            n1: 4179728 0x133A6D: <gunzip::producer::Producer<R> as core::iter::traits::iterator::Iterator>::next (producer.rs:29)
+             n1: 4179728 0x135F47: <gunzip::Decompressor as std::io::Read>::read (iter.rs:21)
+              n1: 4179728 0x1314C6: std::io::copy::stack_buffer_copy (mod.rs:1058)
+               n1: 4179728 0x1359E4: gunzip::main (copy.rs:203)
+                n1: 4179728 0x12ECE2: std::sys::backtrace::__rust_begin_short_backtrace (function.rs:250)
+                 n1: 4179728 0x1346DB: _ZN3std2rt10lang_start28_$u7b$$u7b$closure$u7d$$u7d$17h3532a060a01e7cbeE.llvm.246228111238802554 (rt.rs:206)
+                  n1: 4179728 0x144B6F: std::rt::lang_start_internal (function.rs:287)
+                   n0: 4179728 0x135D3B: main (in /home/minilie/toy_gunzip/gunzip/target/release/gunzip)
+ n1: 98304 0x136669: alloc_zeroed (alloc.rs:178)
+  n1: 98304 0x136669: alloc_impl (alloc.rs:190)
+   n1: 98304 0x136669: allocate_zeroed (alloc.rs:257)
+    n1: 98304 0x136669: try_allocate_in<alloc::alloc::Global> (mod.rs:470)
+     n1: 98304 0x136669: with_capacity_zeroed_in<alloc::alloc::Global> (mod.rs:443)
+      n1: 98304 0x136669: with_capacity_zeroed_in<u8, alloc::alloc::Global> (mod.rs:208)
+       n1: 98304 0x136669: from_elem<alloc::alloc::Global> (spec_from_elem.rs:51)
+        n1: 98304 0x136669: from_elem<u8> (mod.rs:3475)
+         n1: 98304 0x136669: gunzip::sliding_window::SlidingWindow::new (sliding_window.rs:13)
+          n1: 98304 0x1304C2: UnknownInlinedFun (producer.rs:39)
+           n1: 98304 0x1304C2: gunzip::Decompressor::new (lib.rs:64)
+            n1: 98304 0x1359D5: gunzip::main (gunzip.rs:29)
+             n1: 98304 0x12ECE2: std::sys::backtrace::__rust_begin_short_backtrace (function.rs:250)
+              n1: 98304 0x1346DB: _ZN3std2rt10lang_start28_$u7b$$u7b$closure$u7d$$u7d$17h3532a060a01e7cbeE.llvm.246228111238802554 (rt.rs:206)
+               n1: 98304 0x144B6F: std::rt::lang_start_internal (function.rs:287)
+                n0: 98304 0x135D3B: main (in /home/minilie/toy_gunzip/gunzip/target/release/gunzip)
+ n0: 42593 in 20 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=15
+#-----------
+time=7107340393
+mem_heap_B=2222433
+mem_heap_extra_B=143
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=16
+#-----------
+time=7521016019
+mem_heap_B=1708457
+mem_heap_extra_B=159
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=17
+#-----------
+time=8185249767
+mem_heap_B=2231833
+mem_heap_extra_B=159
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=18
+#-----------
+time=8681335220
+mem_heap_B=1316373
+mem_heap_extra_B=163
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=19
+#-----------
+time=8929753336
+mem_heap_B=3276497
+mem_heap_extra_B=151
+mem_stacks_B=0
+heap_tree=detailed
+n3: 3276497 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 3135600 0x1355AC: _ZN5alloc7raw_vec11finish_grow17hfdc45f8d7b3c5eceE.llvm.13068000986276500 (alloc.rs:135)
+  n1: 3135600 0x1358D9: alloc::raw_vec::RawVecInner<A>::reserve::do_reserve_and_handle (mod.rs:703)
+   n1: 3135600 0x133779: UnknownInlinedFun (mod.rs:564)
+    n1: 3135600 0x133779: UnknownInlinedFun (mod.rs:327)
+     n1: 3135600 0x133779: UnknownInlinedFun (mod.rs:1338)
+      n1: 3135600 0x133779: UnknownInlinedFun (mod.rs:2798)
+       n1: 3135600 0x133779: UnknownInlinedFun (spec_extend.rs:55)
+        n1: 3135600 0x133779: extend_from_slice<u8, alloc::alloc::Global> (mod.rs:3325)
+         n1: 3135600 0x133779: gunzip::producer::Producer<R>::inflate (producer.rs:122)
+          n1: 3135600 0x13341C: inflate_block2<std::io::stdio::Stdin> (producer.rs:101)
+           n1: 3135600 0x13341C: gunzip::producer::Producer<R>::next_helper (producer.rs:66)
+            n1: 3135600 0x133A6D: <gunzip::producer::Producer<R> as core::iter::traits::iterator::Iterator>::next (producer.rs:29)
+             n1: 3135600 0x135F47: <gunzip::Decompressor as std::io::Read>::read (iter.rs:21)
+              n1: 3135600 0x1314C6: std::io::copy::stack_buffer_copy (mod.rs:1058)
+               n1: 3135600 0x1359E4: gunzip::main (copy.rs:203)
+                n1: 3135600 0x12ECE2: std::sys::backtrace::__rust_begin_short_backtrace (function.rs:250)
+                 n1: 3135600 0x1346DB: _ZN3std2rt10lang_start28_$u7b$$u7b$closure$u7d$$u7d$17h3532a060a01e7cbeE.llvm.246228111238802554 (rt.rs:206)
+                  n1: 3135600 0x144B6F: std::rt::lang_start_internal (function.rs:287)
+                   n0: 3135600 0x135D3B: main (in /home/minilie/toy_gunzip/gunzip/target/release/gunzip)
+ n1: 98304 0x136669: alloc_zeroed (alloc.rs:178)
+  n1: 98304 0x136669: alloc_impl (alloc.rs:190)
+   n1: 98304 0x136669: allocate_zeroed (alloc.rs:257)
+    n1: 98304 0x136669: try_allocate_in<alloc::alloc::Global> (mod.rs:470)
+     n1: 98304 0x136669: with_capacity_zeroed_in<alloc::alloc::Global> (mod.rs:443)
+      n1: 98304 0x136669: with_capacity_zeroed_in<u8, alloc::alloc::Global> (mod.rs:208)
+       n1: 98304 0x136669: from_elem<alloc::alloc::Global> (spec_from_elem.rs:51)
+        n1: 98304 0x136669: from_elem<u8> (mod.rs:3475)
+         n1: 98304 0x136669: gunzip::sliding_window::SlidingWindow::new (sliding_window.rs:13)
+          n1: 98304 0x1304C2: UnknownInlinedFun (producer.rs:39)
+           n1: 98304 0x1304C2: gunzip::Decompressor::new (lib.rs:64)
+            n1: 98304 0x1359D5: gunzip::main (gunzip.rs:29)
+             n1: 98304 0x12ECE2: std::sys::backtrace::__rust_begin_short_backtrace (function.rs:250)
+              n1: 98304 0x1346DB: _ZN3std2rt10lang_start28_$u7b$$u7b$closure$u7d$$u7d$17h3532a060a01e7cbeE.llvm.246228111238802554 (rt.rs:206)
+               n1: 98304 0x144B6F: std::rt::lang_start_internal (function.rs:287)
+                n0: 98304 0x135D3B: main (in /home/minilie/toy_gunzip/gunzip/target/release/gunzip)
+ n0: 42593 in 20 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=20
+#-----------
+time=9502952004
+mem_heap_B=540845
+mem_heap_extra_B=171
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=21
+#-----------
+time=9865081813
+mem_heap_B=736794
+mem_heap_extra_B=174
+mem_stacks_B=0
+heap_tree=detailed
+n7: 736794 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 522424 0x1355AC: _ZN5alloc7raw_vec11finish_grow17hfdc45f8d7b3c5eceE.llvm.13068000986276500 (alloc.rs:135)
+  n1: 522424 0x1358D9: alloc::raw_vec::RawVecInner<A>::reserve::do_reserve_and_handle (mod.rs:703)
+   n1: 522424 0x133779: UnknownInlinedFun (mod.rs:564)
+    n1: 522424 0x133779: UnknownInlinedFun (mod.rs:327)
+     n1: 522424 0x133779: UnknownInlinedFun (mod.rs:1338)
+      n1: 522424 0x133779: UnknownInlinedFun (mod.rs:2798)
+       n1: 522424 0x133779: UnknownInlinedFun (spec_extend.rs:55)
+        n1: 522424 0x133779: extend_from_slice<u8, alloc::alloc::Global> (mod.rs:3325)
+         n1: 522424 0x133779: gunzip::producer::Producer<R>::inflate (producer.rs:122)
+          n1: 522424 0x13341C: inflate_block2<std::io::stdio::Stdin> (producer.rs:101)
+           n1: 522424 0x13341C: gunzip::producer::Producer<R>::next_helper (producer.rs:66)
+            n1: 522424 0x133A6D: <gunzip::producer::Producer<R> as core::iter::traits::iterator::Iterator>::next (producer.rs:29)
+             n1: 522424 0x135F47: <gunzip::Decompressor as std::io::Read>::read (iter.rs:21)
+              n1: 522424 0x1314C6: std::io::copy::stack_buffer_copy (mod.rs:1058)
+               n1: 522424 0x1359E4: gunzip::main (copy.rs:203)
+                n1: 522424 0x12ECE2: std::sys::backtrace::__rust_begin_short_backtrace (function.rs:250)
+                 n1: 522424 0x1346DB: _ZN3std2rt10lang_start28_$u7b$$u7b$closure$u7d$$u7d$17h3532a060a01e7cbeE.llvm.246228111238802554 (rt.rs:206)
+                  n1: 522424 0x144B6F: std::rt::lang_start_internal (function.rs:287)
+                   n0: 522424 0x135D3B: main (in /home/minilie/toy_gunzip/gunzip/target/release/gunzip)
+ n1: 98304 0x136669: alloc_zeroed (alloc.rs:178)
+  n1: 98304 0x136669: alloc_impl (alloc.rs:190)
+   n1: 98304 0x136669: allocate_zeroed (alloc.rs:257)
+    n1: 98304 0x136669: try_allocate_in<alloc::alloc::Global> (mod.rs:470)
+     n1: 98304 0x136669: with_capacity_zeroed_in<alloc::alloc::Global> (mod.rs:443)
+      n1: 98304 0x136669: with_capacity_zeroed_in<u8, alloc::alloc::Global> (mod.rs:208)
+       n1: 98304 0x136669: from_elem<alloc::alloc::Global> (spec_from_elem.rs:51)
+        n1: 98304 0x136669: from_elem<u8> (mod.rs:3475)
+         n1: 98304 0x136669: gunzip::sliding_window::SlidingWindow::new (sliding_window.rs:13)
+          n1: 98304 0x1304C2: UnknownInlinedFun (producer.rs:39)
+           n1: 98304 0x1304C2: gunzip::Decompressor::new (lib.rs:64)
+            n1: 98304 0x1359D5: gunzip::main (gunzip.rs:29)
+             n1: 98304 0x12ECE2: std::sys::backtrace::__rust_begin_short_backtrace (function.rs:250)
+              n1: 98304 0x1346DB: _ZN3std2rt10lang_start28_$u7b$$u7b$closure$u7d$$u7d$17h3532a060a01e7cbeE.llvm.246228111238802554 (rt.rs:206)
+               n1: 98304 0x144B6F: std::rt::lang_start_internal (function.rs:287)
+                n0: 98304 0x135D3B: main (in /home/minilie/toy_gunzip/gunzip/target/release/gunzip)
+ n1: 65281 0x1355C5: _ZN5alloc7raw_vec11finish_grow17hfdc45f8d7b3c5eceE.llvm.13068000986276500 (mod.rs:0)
+  n2: 65281 0x1358D9: alloc::raw_vec::RawVecInner<A>::reserve::do_reserve_and_handle (mod.rs:703)
+   n1: 65281 0x133779: UnknownInlinedFun (mod.rs:564)
+    n1: 65281 0x133779: UnknownInlinedFun (mod.rs:327)
+     n1: 65281 0x133779: UnknownInlinedFun (mod.rs:1338)
+      n1: 65281 0x133779: UnknownInlinedFun (mod.rs:2798)
+       n1: 65281 0x133779: UnknownInlinedFun (spec_extend.rs:55)
+        n1: 65281 0x133779: extend_from_slice<u8, alloc::alloc::Global> (mod.rs:3325)
+         n1: 65281 0x133779: gunzip::producer::Producer<R>::inflate (producer.rs:122)
+          n1: 65281 0x13341C: inflate_block2<std::io::stdio::Stdin> (producer.rs:101)
+           n1: 65281 0x13341C: gunzip::producer::Producer<R>::next_helper (producer.rs:66)
+            n2: 65281 0x133A6D: <gunzip::producer::Producer<R> as core::iter::traits::iterator::Iterator>::next (producer.rs:29)
+             n1: 65281 0x135F47: <gunzip::Decompressor as std::io::Read>::read (iter.rs:21)
+              n1: 65281 0x1314C6: std::io::copy::stack_buffer_copy (mod.rs:1058)
+               n1: 65281 0x1359E4: gunzip::main (copy.rs:203)
+                n1: 65281 0x12ECE2: std::sys::backtrace::__rust_begin_short_backtrace (function.rs:250)
+                 n1: 65281 0x1346DB: _ZN3std2rt10lang_start28_$u7b$$u7b$closure$u7d$$u7d$17h3532a060a01e7cbeE.llvm.246228111238802554 (rt.rs:206)
+                  n1: 65281 0x144B6F: std::rt::lang_start_internal (function.rs:287)
+                   n0: 65281 0x135D3B: main (in /home/minilie/toy_gunzip/gunzip/target/release/gunzip)
+             n0: 0 in 1 place, below massif's threshold (1.00%)
+   n0: 0 in 1 place, below massif's threshold (1.00%)
+ n1: 24576 0x13644A: alloc::raw_vec::finish_grow (alloc.rs:135)
+  n1: 24576 0x1365EA: alloc::raw_vec::RawVecInner<A>::reserve::do_reserve_and_handle (mod.rs:703)
+   n1: 24576 0x136A2E: reserve<alloc::alloc::Global> (mod.rs:564)
+    n1: 24576 0x136A2E: reserve<(u32, u32), alloc::alloc::Global> (mod.rs:327)
+     n1: 24576 0x136A2E: reserve<(u32, u32), alloc::alloc::Global> (mod.rs:1338)
+      n1: 24576 0x136A2E: extend_with<(u32, u32), alloc::alloc::Global> (mod.rs:3416)
+       n1: 24576 0x136A2E: resize<(u32, u32), alloc::alloc::Global> (mod.rs:3298)
+        n2: 24576 0x136A2E: gunzip::huffman_decoder::HuffmanDecoder::new (huffman_decoder.rs:69)
+         n1: 16384 0x1332E5: read_dynamic_codebooks<std::io::stdio::Stdin> (producer.rs:186)
+          n1: 16384 0x1332E5: inflate_block2<std::io::stdio::Stdin> (producer.rs:100)
+           n1: 16384 0x1332E5: gunzip::producer::Producer<R>::next_helper (producer.rs:66)
+            n2: 16384 0x133A6D: <gunzip::producer::Producer<R> as core::iter::traits::iterator::Iterator>::next (producer.rs:29)
+             n1: 16384 0x135F47: <gunzip::Decompressor as std::io::Read>::read (iter.rs:21)
+              n1: 16384 0x1314C6: std::io::copy::stack_buffer_copy (mod.rs:1058)
+               n1: 16384 0x1359E4: gunzip::main (copy.rs:203)
+                n1: 16384 0x12ECE2: std::sys::backtrace::__rust_begin_short_backtrace (function.rs:250)
+                 n1: 16384 0x1346DB: _ZN3std2rt10lang_start28_$u7b$$u7b$closure$u7d$$u7d$17h3532a060a01e7cbeE.llvm.246228111238802554 (rt.rs:206)
+                  n1: 16384 0x144B6F: std::rt::lang_start_internal (function.rs:287)
+                   n0: 16384 0x135D3B: main (in /home/minilie/toy_gunzip/gunzip/target/release/gunzip)
+             n0: 0 in 1 place, below massif's threshold (1.00%)
+         n1: 8192 0x133314: read_dynamic_codebooks<std::io::stdio::Stdin> (producer.rs:187)
+          n1: 8192 0x133314: inflate_block2<std::io::stdio::Stdin> (producer.rs:100)
+           n1: 8192 0x133314: gunzip::producer::Producer<R>::next_helper (producer.rs:66)
+            n2: 8192 0x133A6D: <gunzip::producer::Producer<R> as core::iter::traits::iterator::Iterator>::next (producer.rs:29)
+             n1: 8192 0x135F47: <gunzip::Decompressor as std::io::Read>::read (iter.rs:21)
+              n1: 8192 0x1314C6: std::io::copy::stack_buffer_copy (mod.rs:1058)
+               n1: 8192 0x1359E4: gunzip::main (copy.rs:203)
+                n1: 8192 0x12ECE2: std::sys::backtrace::__rust_begin_short_backtrace (function.rs:250)
+                 n1: 8192 0x1346DB: _ZN3std2rt10lang_start28_$u7b$$u7b$closure$u7d$$u7d$17h3532a060a01e7cbeE.llvm.246228111238802554 (rt.rs:206)
+                  n1: 8192 0x144B6F: std::rt::lang_start_internal (function.rs:287)
+                   n0: 8192 0x135D3B: main (in /home/minilie/toy_gunzip/gunzip/target/release/gunzip)
+             n0: 0 in 1 place, below massif's threshold (1.00%)
+ n1: 16384 0x1304A8: UnknownInlinedFun (alloc.rs:178)
+  n1: 16384 0x1304A8: UnknownInlinedFun (alloc.rs:190)
+   n1: 16384 0x1304A8: UnknownInlinedFun (alloc.rs:257)
+    n1: 16384 0x1304A8: UnknownInlinedFun (mod.rs:470)
+     n1: 16384 0x1304A8: UnknownInlinedFun (mod.rs:443)
+      n1: 16384 0x1304A8: UnknownInlinedFun (mod.rs:208)
+       n1: 16384 0x1304A8: UnknownInlinedFun (spec_from_elem.rs:51)
+        n1: 16384 0x1304A8: UnknownInlinedFun (mod.rs:3475)
+         n1: 16384 0x1304A8: UnknownInlinedFun (bitread.rs:47)
+          n1: 16384 0x1304A8: UnknownInlinedFun (producer.rs:36)
+           n1: 16384 0x1304A8: gunzip::Decompressor::new (lib.rs:64)
+            n1: 16384 0x1359D5: gunzip::main (gunzip.rs:29)
+             n1: 16384 0x12ECE2: std::sys::backtrace::__rust_begin_short_backtrace (function.rs:250)
+              n1: 16384 0x1346DB: _ZN3std2rt10lang_start28_$u7b$$u7b$closure$u7d$$u7d$17h3532a060a01e7cbeE.llvm.246228111238802554 (rt.rs:206)
+               n1: 16384 0x144B6F: std::rt::lang_start_internal (function.rs:287)
+                n0: 16384 0x135D3B: main (in /home/minilie/toy_gunzip/gunzip/target/release/gunzip)
+ n1: 8192 0x14A5FD: std::sync::poison::once::Once::call_once_force::{{closure}} (alloc.rs:95)
+  n1: 8192 0x1485B6: std::sys::sync::once::futex::Once::call (futex.rs:178)
+   n1: 8192 0x14A96C: std::sync::once_lock::OnceLock<T>::initialize (once.rs:215)
+    n1: 8192 0x14412A: std::io::stdio::stdin (once_lock.rs:403)
+     n1: 8192 0x1359B2: gunzip::main (gunzip.rs:26)
+      n1: 8192 0x12ECE2: std::sys::backtrace::__rust_begin_short_backtrace (function.rs:250)
+       n1: 8192 0x1346DB: _ZN3std2rt10lang_start28_$u7b$$u7b$closure$u7d$$u7d$17h3532a060a01e7cbeE.llvm.246228111238802554 (rt.rs:206)
+        n1: 8192 0x144B6F: std::rt::lang_start_internal (function.rs:287)
+         n0: 8192 0x135D3B: main (in /home/minilie/toy_gunzip/gunzip/target/release/gunzip)
+ n0: 1633 in 16 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=22
+#-----------
+time=10348368998
+mem_heap_B=932909
+mem_heap_extra_B=155
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=23
+#-----------
+time=10709919311
+mem_heap_B=232135
+mem_heap_extra_B=177
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=24
+#-----------
+time=11193305977
+mem_heap_B=1193673
+mem_heap_extra_B=159
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=25
+#-----------
+time=11796259154
+mem_heap_B=671325
+mem_heap_extra_B=155
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=26
+#-----------
+time=12519444844
+mem_heap_B=671625
+mem_heap_extra_B=175
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=27
+#-----------
+time=13003235808
+mem_heap_B=664137
+mem_heap_extra_B=159
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=28
+#-----------
+time=13726124406
+mem_heap_B=736753
+mem_heap_extra_B=167
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=29
+#-----------
+time=14209304629
+mem_heap_B=671359
+mem_heap_extra_B=169
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=30
+#-----------
+time=14571084901
+mem_heap_B=654981
+mem_heap_extra_B=155
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=31
+#-----------
+time=15053059537
+mem_heap_B=663205
+mem_heap_extra_B=163
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=32
+#-----------
+time=15534595847
+mem_heap_B=736816
+mem_heap_extra_B=152
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=33
+#-----------
+time=16037672064
+mem_heap_B=1193697
+mem_heap_extra_B=167
+mem_stacks_B=0
+heap_tree=detailed
+n5: 1193697 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 1044608 0x1355AC: _ZN5alloc7raw_vec11finish_grow17hfdc45f8d7b3c5eceE.llvm.13068000986276500 (alloc.rs:135)
+  n1: 1044608 0x1358D9: alloc::raw_vec::RawVecInner<A>::reserve::do_reserve_and_handle (mod.rs:703)
+   n1: 1044608 0x133779: UnknownInlinedFun (mod.rs:564)
+    n1: 1044608 0x133779: UnknownInlinedFun (mod.rs:327)
+     n1: 1044608 0x133779: UnknownInlinedFun (mod.rs:1338)
+      n1: 1044608 0x133779: UnknownInlinedFun (mod.rs:2798)
+       n1: 1044608 0x133779: UnknownInlinedFun (spec_extend.rs:55)
+        n1: 1044608 0x133779: extend_from_slice<u8, alloc::alloc::Global> (mod.rs:3325)
+         n1: 1044608 0x133779: gunzip::producer::Producer<R>::inflate (producer.rs:122)
+          n1: 1044608 0x13341C: inflate_block2<std::io::stdio::Stdin> (producer.rs:101)
+           n1: 1044608 0x13341C: gunzip::producer::Producer<R>::next_helper (producer.rs:66)
+            n1: 1044608 0x133A6D: <gunzip::producer::Producer<R> as core::iter::traits::iterator::Iterator>::next (producer.rs:29)
+             n1: 1044608 0x135F47: <gunzip::Decompressor as std::io::Read>::read (iter.rs:21)
+              n1: 1044608 0x1314C6: std::io::copy::stack_buffer_copy (mod.rs:1058)
+               n1: 1044608 0x1359E4: gunzip::main (copy.rs:203)
+                n1: 1044608 0x12ECE2: std::sys::backtrace::__rust_begin_short_backtrace (function.rs:250)
+                 n1: 1044608 0x1346DB: _ZN3std2rt10lang_start28_$u7b$$u7b$closure$u7d$$u7d$17h3532a060a01e7cbeE.llvm.246228111238802554 (rt.rs:206)
+                  n1: 1044608 0x144B6F: std::rt::lang_start_internal (function.rs:287)
+                   n0: 1044608 0x135D3B: main (in /home/minilie/toy_gunzip/gunzip/target/release/gunzip)
+ n1: 98304 0x136669: alloc_zeroed (alloc.rs:178)
+  n1: 98304 0x136669: alloc_impl (alloc.rs:190)
+   n1: 98304 0x136669: allocate_zeroed (alloc.rs:257)
+    n1: 98304 0x136669: try_allocate_in<alloc::alloc::Global> (mod.rs:470)
+     n1: 98304 0x136669: with_capacity_zeroed_in<alloc::alloc::Global> (mod.rs:443)
+      n1: 98304 0x136669: with_capacity_zeroed_in<u8, alloc::alloc::Global> (mod.rs:208)
+       n1: 98304 0x136669: from_elem<alloc::alloc::Global> (spec_from_elem.rs:51)
+        n1: 98304 0x136669: from_elem<u8> (mod.rs:3475)
+         n1: 98304 0x136669: gunzip::sliding_window::SlidingWindow::new (sliding_window.rs:13)
+          n1: 98304 0x1304C2: UnknownInlinedFun (producer.rs:39)
+           n1: 98304 0x1304C2: gunzip::Decompressor::new (lib.rs:64)
+            n1: 98304 0x1359D5: gunzip::main (gunzip.rs:29)
+             n1: 98304 0x12ECE2: std::sys::backtrace::__rust_begin_short_backtrace (function.rs:250)
+              n1: 98304 0x1346DB: _ZN3std2rt10lang_start28_$u7b$$u7b$closure$u7d$$u7d$17h3532a060a01e7cbeE.llvm.246228111238802554 (rt.rs:206)
+               n1: 98304 0x144B6F: std::rt::lang_start_internal (function.rs:287)
+                n0: 98304 0x135D3B: main (in /home/minilie/toy_gunzip/gunzip/target/release/gunzip)
+ n1: 24576 0x13644A: alloc::raw_vec::finish_grow (alloc.rs:135)
+  n1: 24576 0x1365EA: alloc::raw_vec::RawVecInner<A>::reserve::do_reserve_and_handle (mod.rs:703)
+   n1: 24576 0x136A2E: reserve<alloc::alloc::Global> (mod.rs:564)
+    n1: 24576 0x136A2E: reserve<(u32, u32), alloc::alloc::Global> (mod.rs:327)
+     n1: 24576 0x136A2E: reserve<(u32, u32), alloc::alloc::Global> (mod.rs:1338)
+      n1: 24576 0x136A2E: extend_with<(u32, u32), alloc::alloc::Global> (mod.rs:3416)
+       n1: 24576 0x136A2E: resize<(u32, u32), alloc::alloc::Global> (mod.rs:3298)
+        n2: 24576 0x136A2E: gunzip::huffman_decoder::HuffmanDecoder::new (huffman_decoder.rs:69)
+         n1: 16384 0x1332E5: read_dynamic_codebooks<std::io::stdio::Stdin> (producer.rs:186)
+          n1: 16384 0x1332E5: inflate_block2<std::io::stdio::Stdin> (producer.rs:100)
+           n1: 16384 0x1332E5: gunzip::producer::Producer<R>::next_helper (producer.rs:66)
+            n2: 16384 0x133A6D: <gunzip::producer::Producer<R> as core::iter::traits::iterator::Iterator>::next (producer.rs:29)
+             n1: 16384 0x135F47: <gunzip::Decompressor as std::io::Read>::read (iter.rs:21)
+              n1: 16384 0x1314C6: std::io::copy::stack_buffer_copy (mod.rs:1058)
+               n1: 16384 0x1359E4: gunzip::main (copy.rs:203)
+                n1: 16384 0x12ECE2: std::sys::backtrace::__rust_begin_short_backtrace (function.rs:250)
+                 n1: 16384 0x1346DB: _ZN3std2rt10lang_start28_$u7b$$u7b$closure$u7d$$u7d$17h3532a060a01e7cbeE.llvm.246228111238802554 (rt.rs:206)
+                  n1: 16384 0x144B6F: std::rt::lang_start_internal (function.rs:287)
+                   n0: 16384 0x135D3B: main (in /home/minilie/toy_gunzip/gunzip/target/release/gunzip)
+             n0: 0 in 1 place, below massif's threshold (1.00%)
+         n0: 8192 in 1 place, below massif's threshold (1.00%)
+ n1: 16384 0x1304A8: UnknownInlinedFun (alloc.rs:178)
+  n1: 16384 0x1304A8: UnknownInlinedFun (alloc.rs:190)
+   n1: 16384 0x1304A8: UnknownInlinedFun (alloc.rs:257)
+    n1: 16384 0x1304A8: UnknownInlinedFun (mod.rs:470)
+     n1: 16384 0x1304A8: UnknownInlinedFun (mod.rs:443)
+      n1: 16384 0x1304A8: UnknownInlinedFun (mod.rs:208)
+       n1: 16384 0x1304A8: UnknownInlinedFun (spec_from_elem.rs:51)
+        n1: 16384 0x1304A8: UnknownInlinedFun (mod.rs:3475)
+         n1: 16384 0x1304A8: UnknownInlinedFun (bitread.rs:47)
+          n1: 16384 0x1304A8: UnknownInlinedFun (producer.rs:36)
+           n1: 16384 0x1304A8: gunzip::Decompressor::new (lib.rs:64)
+            n1: 16384 0x1359D5: gunzip::main (gunzip.rs:29)
+             n1: 16384 0x12ECE2: std::sys::backtrace::__rust_begin_short_backtrace (function.rs:250)
+              n1: 16384 0x1346DB: _ZN3std2rt10lang_start28_$u7b$$u7b$closure$u7d$$u7d$17h3532a060a01e7cbeE.llvm.246228111238802554 (rt.rs:206)
+               n1: 16384 0x144B6F: std::rt::lang_start_internal (function.rs:287)
+                n0: 16384 0x135D3B: main (in /home/minilie/toy_gunzip/gunzip/target/release/gunzip)
+ n0: 9825 in 18 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=34
+#-----------
+time=16539712308
+mem_heap_B=932473
+mem_heap_extra_B=159
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=35
+#-----------
+time=17209759143
+mem_heap_B=916059
+mem_heap_extra_B=165
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=36
+#-----------
+time=17545065406
+mem_heap_B=728413
+mem_heap_extra_B=171
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=37
+#-----------
+time=18047013355
+mem_heap_B=540765
+mem_heap_extra_B=155
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=38
+#-----------
+time=18716713558
+mem_heap_B=475510
+mem_heap_extra_B=162
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=39
+#-----------
+time=19217762568
+mem_heap_B=924265
+mem_heap_extra_B=159
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=40
+#-----------
+time=19552071158
+mem_heap_B=916159
+mem_heap_extra_B=161
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=41
+#-----------
+time=20053678907
+mem_heap_B=728489
+mem_heap_extra_B=159
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=42
+#-----------
+time=20389606758
+mem_heap_B=467316
+mem_heap_extra_B=164
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=43
+#-----------
+time=21058779399
+mem_heap_B=540791
+mem_heap_extra_B=177
+mem_stacks_B=0
+heap_tree=detailed
+n6: 540791 (heap allocation functions) malloc/new/new[], --alloc-fns, etc.
+ n1: 391702 0x1355AC: _ZN5alloc7raw_vec11finish_grow17hfdc45f8d7b3c5eceE.llvm.13068000986276500 (alloc.rs:135)
+  n1: 391702 0x1358D9: alloc::raw_vec::RawVecInner<A>::reserve::do_reserve_and_handle (mod.rs:703)
+   n1: 391702 0x133779: UnknownInlinedFun (mod.rs:564)
+    n1: 391702 0x133779: UnknownInlinedFun (mod.rs:327)
+     n1: 391702 0x133779: UnknownInlinedFun (mod.rs:1338)
+      n1: 391702 0x133779: UnknownInlinedFun (mod.rs:2798)
+       n1: 391702 0x133779: UnknownInlinedFun (spec_extend.rs:55)
+        n1: 391702 0x133779: extend_from_slice<u8, alloc::alloc::Global> (mod.rs:3325)
+         n1: 391702 0x133779: gunzip::producer::Producer<R>::inflate (producer.rs:122)
+          n1: 391702 0x13341C: inflate_block2<std::io::stdio::Stdin> (producer.rs:101)
+           n1: 391702 0x13341C: gunzip::producer::Producer<R>::next_helper (producer.rs:66)
+            n1: 391702 0x133A6D: <gunzip::producer::Producer<R> as core::iter::traits::iterator::Iterator>::next (producer.rs:29)
+             n1: 391702 0x135F47: <gunzip::Decompressor as std::io::Read>::read (iter.rs:21)
+              n1: 391702 0x1314C6: std::io::copy::stack_buffer_copy (mod.rs:1058)
+               n1: 391702 0x1359E4: gunzip::main (copy.rs:203)
+                n1: 391702 0x12ECE2: std::sys::backtrace::__rust_begin_short_backtrace (function.rs:250)
+                 n1: 391702 0x1346DB: _ZN3std2rt10lang_start28_$u7b$$u7b$closure$u7d$$u7d$17h3532a060a01e7cbeE.llvm.246228111238802554 (rt.rs:206)
+                  n1: 391702 0x144B6F: std::rt::lang_start_internal (function.rs:287)
+                   n0: 391702 0x135D3B: main (in /home/minilie/toy_gunzip/gunzip/target/release/gunzip)
+ n1: 98304 0x136669: alloc_zeroed (alloc.rs:178)
+  n1: 98304 0x136669: alloc_impl (alloc.rs:190)
+   n1: 98304 0x136669: allocate_zeroed (alloc.rs:257)
+    n1: 98304 0x136669: try_allocate_in<alloc::alloc::Global> (mod.rs:470)
+     n1: 98304 0x136669: with_capacity_zeroed_in<alloc::alloc::Global> (mod.rs:443)
+      n1: 98304 0x136669: with_capacity_zeroed_in<u8, alloc::alloc::Global> (mod.rs:208)
+       n1: 98304 0x136669: from_elem<alloc::alloc::Global> (spec_from_elem.rs:51)
+        n1: 98304 0x136669: from_elem<u8> (mod.rs:3475)
+         n1: 98304 0x136669: gunzip::sliding_window::SlidingWindow::new (sliding_window.rs:13)
+          n1: 98304 0x1304C2: UnknownInlinedFun (producer.rs:39)
+           n1: 98304 0x1304C2: gunzip::Decompressor::new (lib.rs:64)
+            n1: 98304 0x1359D5: gunzip::main (gunzip.rs:29)
+             n1: 98304 0x12ECE2: std::sys::backtrace::__rust_begin_short_backtrace (function.rs:250)
+              n1: 98304 0x1346DB: _ZN3std2rt10lang_start28_$u7b$$u7b$closure$u7d$$u7d$17h3532a060a01e7cbeE.llvm.246228111238802554 (rt.rs:206)
+               n1: 98304 0x144B6F: std::rt::lang_start_internal (function.rs:287)
+                n0: 98304 0x135D3B: main (in /home/minilie/toy_gunzip/gunzip/target/release/gunzip)
+ n1: 24576 0x13644A: alloc::raw_vec::finish_grow (alloc.rs:135)
+  n1: 24576 0x1365EA: alloc::raw_vec::RawVecInner<A>::reserve::do_reserve_and_handle (mod.rs:703)
+   n1: 24576 0x136A2E: reserve<alloc::alloc::Global> (mod.rs:564)
+    n1: 24576 0x136A2E: reserve<(u32, u32), alloc::alloc::Global> (mod.rs:327)
+     n1: 24576 0x136A2E: reserve<(u32, u32), alloc::alloc::Global> (mod.rs:1338)
+      n1: 24576 0x136A2E: extend_with<(u32, u32), alloc::alloc::Global> (mod.rs:3416)
+       n1: 24576 0x136A2E: resize<(u32, u32), alloc::alloc::Global> (mod.rs:3298)
+        n2: 24576 0x136A2E: gunzip::huffman_decoder::HuffmanDecoder::new (huffman_decoder.rs:69)
+         n1: 16384 0x1332E5: read_dynamic_codebooks<std::io::stdio::Stdin> (producer.rs:186)
+          n1: 16384 0x1332E5: inflate_block2<std::io::stdio::Stdin> (producer.rs:100)
+           n1: 16384 0x1332E5: gunzip::producer::Producer<R>::next_helper (producer.rs:66)
+            n2: 16384 0x133A6D: <gunzip::producer::Producer<R> as core::iter::traits::iterator::Iterator>::next (producer.rs:29)
+             n1: 16384 0x135F47: <gunzip::Decompressor as std::io::Read>::read (iter.rs:21)
+              n1: 16384 0x1314C6: std::io::copy::stack_buffer_copy (mod.rs:1058)
+               n1: 16384 0x1359E4: gunzip::main (copy.rs:203)
+                n1: 16384 0x12ECE2: std::sys::backtrace::__rust_begin_short_backtrace (function.rs:250)
+                 n1: 16384 0x1346DB: _ZN3std2rt10lang_start28_$u7b$$u7b$closure$u7d$$u7d$17h3532a060a01e7cbeE.llvm.246228111238802554 (rt.rs:206)
+                  n1: 16384 0x144B6F: std::rt::lang_start_internal (function.rs:287)
+                   n0: 16384 0x135D3B: main (in /home/minilie/toy_gunzip/gunzip/target/release/gunzip)
+             n0: 0 in 1 place, below massif's threshold (1.00%)
+         n1: 8192 0x133314: read_dynamic_codebooks<std::io::stdio::Stdin> (producer.rs:187)
+          n1: 8192 0x133314: inflate_block2<std::io::stdio::Stdin> (producer.rs:100)
+           n1: 8192 0x133314: gunzip::producer::Producer<R>::next_helper (producer.rs:66)
+            n2: 8192 0x133A6D: <gunzip::producer::Producer<R> as core::iter::traits::iterator::Iterator>::next (producer.rs:29)
+             n1: 8192 0x135F47: <gunzip::Decompressor as std::io::Read>::read (iter.rs:21)
+              n1: 8192 0x1314C6: std::io::copy::stack_buffer_copy (mod.rs:1058)
+               n1: 8192 0x1359E4: gunzip::main (copy.rs:203)
+                n1: 8192 0x12ECE2: std::sys::backtrace::__rust_begin_short_backtrace (function.rs:250)
+                 n1: 8192 0x1346DB: _ZN3std2rt10lang_start28_$u7b$$u7b$closure$u7d$$u7d$17h3532a060a01e7cbeE.llvm.246228111238802554 (rt.rs:206)
+                  n1: 8192 0x144B6F: std::rt::lang_start_internal (function.rs:287)
+                   n0: 8192 0x135D3B: main (in /home/minilie/toy_gunzip/gunzip/target/release/gunzip)
+             n0: 0 in 1 place, below massif's threshold (1.00%)
+ n1: 16384 0x1304A8: UnknownInlinedFun (alloc.rs:178)
+  n1: 16384 0x1304A8: UnknownInlinedFun (alloc.rs:190)
+   n1: 16384 0x1304A8: UnknownInlinedFun (alloc.rs:257)
+    n1: 16384 0x1304A8: UnknownInlinedFun (mod.rs:470)
+     n1: 16384 0x1304A8: UnknownInlinedFun (mod.rs:443)
+      n1: 16384 0x1304A8: UnknownInlinedFun (mod.rs:208)
+       n1: 16384 0x1304A8: UnknownInlinedFun (spec_from_elem.rs:51)
+        n1: 16384 0x1304A8: UnknownInlinedFun (mod.rs:3475)
+         n1: 16384 0x1304A8: UnknownInlinedFun (bitread.rs:47)
+          n1: 16384 0x1304A8: UnknownInlinedFun (producer.rs:36)
+           n1: 16384 0x1304A8: gunzip::Decompressor::new (lib.rs:64)
+            n1: 16384 0x1359D5: gunzip::main (gunzip.rs:29)
+             n1: 16384 0x12ECE2: std::sys::backtrace::__rust_begin_short_backtrace (function.rs:250)
+              n1: 16384 0x1346DB: _ZN3std2rt10lang_start28_$u7b$$u7b$closure$u7d$$u7d$17h3532a060a01e7cbeE.llvm.246228111238802554 (rt.rs:206)
+               n1: 16384 0x144B6F: std::rt::lang_start_internal (function.rs:287)
+                n0: 16384 0x135D3B: main (in /home/minilie/toy_gunzip/gunzip/target/release/gunzip)
+ n1: 8192 0x14A5FD: std::sync::poison::once::Once::call_once_force::{{closure}} (alloc.rs:95)
+  n1: 8192 0x1485B6: std::sys::sync::once::futex::Once::call (futex.rs:178)
+   n1: 8192 0x14A96C: std::sync::once_lock::OnceLock<T>::initialize (once.rs:215)
+    n1: 8192 0x14412A: std::io::stdio::stdin (once_lock.rs:403)
+     n1: 8192 0x1359B2: gunzip::main (gunzip.rs:26)
+      n1: 8192 0x12ECE2: std::sys::backtrace::__rust_begin_short_backtrace (function.rs:250)
+       n1: 8192 0x1346DB: _ZN3std2rt10lang_start28_$u7b$$u7b$closure$u7d$$u7d$17h3532a060a01e7cbeE.llvm.246228111238802554 (rt.rs:206)
+        n1: 8192 0x144B6F: std::rt::lang_start_internal (function.rs:287)
+         n0: 8192 0x135D3B: main (in /home/minilie/toy_gunzip/gunzip/target/release/gunzip)
+ n0: 1633 in 17 places, all below massif's threshold (1.00%)
+#-----------
+snapshot=44
+#-----------
+time=21560938193
+mem_heap_B=793729
+mem_heap_extra_B=167
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=45
+#-----------
+time=22062130788
+mem_heap_B=793881
+mem_heap_extra_B=159
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=46
+#-----------
+time=22397687008
+mem_heap_B=689370
+mem_heap_extra_B=158
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=47
+#-----------
+time=23065887556
+mem_heap_B=467456
+mem_heap_extra_B=168
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=48
+#-----------
+time=23567352914
+mem_heap_B=692128
+mem_heap_extra_B=152
+mem_stacks_B=0
+heap_tree=empty
+#-----------
+snapshot=49
+#-----------
+time=23902035336
+mem_heap_B=475667
+mem_heap_extra_B=165
+mem_stacks_B=0
+heap_tree=empty
